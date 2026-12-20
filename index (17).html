@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Christmas Party! 24 December</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sky1:#bfe6ff; --sky2:#e9f7ff; --card:#fffdf5; --ink:#2b2a4c; --muted:#5d5c82;
+  --red:#e8453c; --green:#1fa05a; --yellow:#ffc933; --pink:#ff7eb6; --blue:#3a8dde;
+}
+@media (prefers-color-scheme: dark){
+  :root{ color-scheme:dark; --sky1:#14235a; --sky2:#243a82; --card:#fff8e6; }
+}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:"Fredoka","Trebuchet MS",Verdana,sans-serif;color:var(--ink);background:linear-gradient(180deg,var(--sky1),var(--sky2));overflow-x:hidden;position:relative}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:0}
+.snow i{position:absolute;top:-10px;border-radius:50%;background:#fff;opacity:.85;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) translateX(24px)}}
+.wrap{position:relative;z-index:1;max-width:440px;margin:0 auto;padding:22px 16px 40px;text-align:center}
+.hero{position:relative;height:250px}
+.tree{width:190px;display:block;margin:0 auto;transform-origin:50% 100%;animation:sway 4s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(1.6deg)}}
+.light{animation:tw 1.4s ease-in-out infinite}
+.light:nth-child(2n){animation-delay:.5s}.light:nth-child(3n){animation-delay:.9s}
+@keyframes tw{50%{opacity:.25}}
+.gift{position:absolute;bottom:0}
+.g1{left:2%;width:84px;transform:rotate(-6deg)}
+.g2{right:2%;width:96px;transform:rotate(5deg)}
+.g3{left:26%;width:56px;bottom:-4px;transform:rotate(4deg)}
+.card{background:var(--card);border:4px solid var(--ink);border-radius:28px;padding:24px 18px 26px;box-shadow:0 8px 0 var(--ink);margin-top:-6px}
+h1{margin:0;font-size:clamp(2.3rem,11vw,3rem);line-height:1;font-weight:700;color:var(--red);text-shadow:3px 3px 0 var(--yellow)}
+.hi{margin:8px 0 18px;font-size:1.1rem;color:var(--muted)}
+.when{display:inline-block;background:var(--green);color:#fff;border:3px solid var(--ink);border-radius:20px;padding:10px 22px;transform:rotate(-2deg);box-shadow:0 4px 0 var(--ink)}
+.when b{display:block;font-size:1.9rem;line-height:1.1}
+.where{margin-top:20px;background:var(--blue);color:#fff;border:3px solid var(--ink);border-radius:20px;padding:12px 14px;box-shadow:0 4px 0 var(--ink)}
+.where small{display:block;opacity:.9;font-size:.9rem}
+.where strong{font-size:1.35rem}
+h2{margin:28px 0 12px;font-size:1.6rem;color:var(--ink)}
+input[type=text]{width:100%;font:inherit;font-size:1.1rem;padding:13px 16px;border:3px solid var(--ink);border-radius:16px;background:#fff;color:var(--ink);margin-bottom:12px;text-align:center}
+input[type=text]::placeholder{color:#8f8eb0}
+input:focus{outline:4px solid var(--yellow)}
+.opts{display:grid;gap:10px;margin-bottom:16px}
+.opt{position:relative;display:flex;align-items:center;gap:12px;text-align:left;border:3px solid var(--ink);border-radius:18px;padding:12px 14px;font-weight:600;font-size:1.1rem;cursor:pointer;background:#fff;transition:transform .15s}
+.opt:active{transform:scale(.97)}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.box{flex:none;width:34px;height:34px;border:3px solid var(--ink);border-radius:10px;background:#fff;display:grid;place-items:center;font-size:1.3rem;color:transparent;transition:.15s}
+.opt.yes:has(input:checked){background:#d8f6e3;transform:rotate(-1deg)}
+.opt.no:has(input:checked){background:#ffe3ef;transform:rotate(1deg)}
+.opt:has(input:checked) .box{background:var(--yellow);color:var(--ink)}
+.opt:has(input:focus-visible){outline:4px solid var(--yellow)}
+button{font:inherit;font-size:1.25rem;font-weight:700;width:100%;padding:14px;border:3px solid var(--ink);border-radius:20px;background:var(--red);color:#fff;box-shadow:0 5px 0 var(--ink);cursor:pointer}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+button:disabled{opacity:.6}
+.err{color:var(--red);font-weight:600;min-height:1.4em;margin:10px 0 0}
+.thanks{display:none;padding:10px 0 4px}
+.thanks .big{font-size:3.2rem;margin:0}
+.thanks h2{margin:6px 0 8px;color:var(--red)}
+.thanks p{margin:0;color:var(--muted);font-size:1.1rem}
+.done form{display:none}
+.done .thanks{display:block;animation:pop .5s}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+@media (prefers-reduced-motion: reduce){.snow i,.tree,.light{animation:none}}
+</style>
+</head>
+<body>
+<div class="snow" id="snow" aria-hidden="true"></div>
+<main class="wrap">
+  <div class="hero">
+    <svg class="tree" viewBox="0 0 200 250" aria-hidden="true">
+      <polygon points="100,6 108,28 131,28 112,42 120,64 100,50 80,64 88,42 69,28 92,28" fill="#ffc933" stroke="#2b2a4c" stroke-width="3" stroke-linejoin="round"/>
+      <polygon points="100,34 150,100 50,100" fill="#1fa05a" stroke="#2b2a4c" stroke-width="4" stroke-linejoin="round"/>
+      <polygon points="100,70 164,150 36,150" fill="#26b869" stroke="#2b2a4c" stroke-width="4" stroke-linejoin="round"/>
+      <polygon points="100,112 178,198 22,198" fill="#1fa05a" stroke="#2b2a4c" stroke-width="4" stroke-linejoin="round"/>
+      <rect x="86" y="198" width="28" height="30" rx="4" fill="#a9622f" stroke="#2b2a4c" stroke-width="4"/>
+      <g stroke="#2b2a4c" stroke-width="2">
+        <circle class="light" cx="100" cy="68" r="6" fill="#ff7eb6"/>
+        <circle class="light" cx="80" cy="96" r="6" fill="#ffc933"/>
+        <circle class="light" cx="120" cy="100" r="6" fill="#e8453c"/>
+        <circle class="light" cx="62" cy="136" r="6" fill="#3a8dde"/>
+        <circle class="light" cx="100" cy="132" r="6" fill="#ffc933"/>
+        <circle class="light" cx="140" cy="140" r="6" fill="#ff7eb6"/>
+        <circle class="light" cx="50" cy="180" r="6" fill="#e8453c"/>
+        <circle class="light" cx="88" cy="176" r="6" fill="#3a8dde"/>
+        <circle class="light" cx="124" cy="178" r="6" fill="#ffc933"/>
+        <circle class="light" cx="154" cy="182" r="6" fill="#ff7eb6"/>
+      </g>
+    </svg>
+    <svg class="gift g1" viewBox="0 0 80 80" aria-hidden="true"><rect x="6" y="28" width="68" height="46" rx="6" fill="#e8453c" stroke="#2b2a4c" stroke-width="4"/><rect x="34" y="28" width="12" height="46" fill="#ffc933" stroke="#2b2a4c" stroke-width="3"/><path d="M40 28C26 6 10 18 22 28ZM40 28C54 6 70 18 58 28Z" fill="#ffc933" stroke="#2b2a4c" stroke-width="3" stroke-linejoin="round"/></svg>
+    <svg class="gift g2" viewBox="0 0 80 80" aria-hidden="true"><rect x="6" y="24" width="68" height="50" rx="6" fill="#3a8dde" stroke="#2b2a4c" stroke-width="4"/><rect x="6" y="40" width="68" height="12" fill="#ffffff" stroke="#2b2a4c" stroke-width="3"/><path d="M40 24C26 2 10 14 22 24ZM40 24C54 2 70 14 58 24Z" fill="#ff7eb6" stroke="#2b2a4c" stroke-width="3" stroke-linejoin="round"/></svg>
+    <svg class="gift g3" viewBox="0 0 80 80" aria-hidden="true"><rect x="8" y="26" width="64" height="48" rx="6" fill="#ffc933" stroke="#2b2a4c" stroke-width="4"/><rect x="34" y="26" width="12" height="48" fill="#1fa05a" stroke="#2b2a4c" stroke-width="3"/><path d="M40 26C28 8 14 18 24 26ZM40 26C52 8 66 18 56 26Z" fill="#1fa05a" stroke="#2b2a4c" stroke-width="3" stroke-linejoin="round"/></svg>
+  </div>
+
+  <section class="card" id="card">
+    <h1>Christmas Party!</h1>
+    <p class="hi">Santa says you’re invited 🎅</p>
+    <div class="when"><b>24 December</b>9:30 pm onwards</div>
+    <div class="where"><small>Find us at</small><strong>A204, Kala Residency</strong></div>
+
+    <h2>Will you be joining?</h2>
+    <form id="f">
+      <input type="text" id="name" name="name" placeholder="Your name" autocomplete="name" maxlength="60" required>
+      <div class="opts">
+        <label class="opt yes"><input type="radio" name="answer" value="Yes, joining" required><span class="box">✓</span>Yes, I’ll be there! 🎉</label>
+        <label class="opt no"><input type="radio" name="answer" value="Not joining"><span class="box">✓</span>Sorry, can’t make it 😢</label>
+      </div>
+      <button type="submit" id="go">Send my answer 🎁</button>
+      <p class="err" id="err" role="alert"></p>
+    </form>
+    <div class="thanks" id="thanks" aria-live="polite">
+      <p class="big" id="emoji">🎄</p>
+      <h2 id="tt">Yay!</h2>
+      <p id="tm"></p>
+    </div>
+  </section>
+</main>
+
+<script>
+/* ====== HOST SETUP: paste your Google Form details here ====== */
+var FORM_ACTION = "https://docs.google.com/forms/d/e/1FAIpQLSee26V5T-kA0HB1V08iNuDBb-k04i_0XutJmB4LcmtwhOl3Eg/formResponse";
+var ENTRY_NAME   = "entry.1428810116";   /* the "Name" question */
+var ENTRY_ANSWER = "entry.173965614";   /* the "Joining?" question */
+/* =============================================================== */
+
+(function(){
+  var s=document.getElementById('snow');
+  for(var i=0;i<26;i++){
+    var d=document.createElement('i'), z=4+Math.random()*8;
+    d.style.left=(Math.random()*100)+'%';
+    d.style.width=d.style.height=z+'px';
+    d.style.animationDuration=(7+Math.random()*9)+'s';
+    d.style.animationDelay=(-Math.random()*14)+'s';
+    s.appendChild(d);
+  }
+  var f=document.getElementById('f'), err=document.getElementById('err'), go=document.getElementById('go');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    err.textContent='';
+    var name=document.getElementById('name').value.trim();
+    var ans=(f.querySelector('input[name=answer]:checked')||{}).value;
+    if(!name||!ans){err.textContent='Please add your name and pick one 🎅';return;}
+    go.disabled=true; go.textContent='Sending… ✨';
+    var data=new URLSearchParams();
+    data.append(ENTRY_NAME,name);
+    data.append(ENTRY_ANSWER,ans);
+    fetch(FORM_ACTION,{
+      method:'POST',
+      mode:'no-cors',
+      headers:{'Content-Type':'application/x-www-form-urlencoded'},
+      body:data
+    }).then(function(r){
+      var yes=ans.indexOf('Yes')===0;
+      document.getElementById('emoji').textContent=yes?'🎄':'💌';
+      document.getElementById('tt').textContent=yes?'Yay, see you there, '+name+'!':'Aww, we’ll miss you, '+name+'!';
+      document.getElementById('tm').textContent=yes?'Don’t forget your wrapped Secret Santa gift 🎁':'Merry Christmas! Santa will save you a cookie 🍪';
+      document.getElementById('card').classList.add('done');
+    }).catch(function(){
+      go.disabled=false; go.textContent='Send my answer 🎁';
+      err.textContent='Oops, that didn’t send. Please try again 🙈';
+    });
+  });
+})();
+</script>
+</body>
+</html>
